@@ -12,43 +12,75 @@ Use the editable source file here:
 
 - `docs/aws-static-site-architecture.drawio`
 
-Use the preview below for GitHub:
+## Implemented In Your AWS Console
+
+The diagram is now aligned to the AWS setup visible in your screenshots:
+
+- S3 bucket: `satyapal-portfolio-internship`
+- S3 region: `ap-south-1`
+- CloudFront distribution ID: `E3PKQC905HWA6G`
+- CloudFront domain: `dsyk180m4cel.cloudfront.net`
+- Origin type: Amazon S3
+- Origin path pattern: CloudFront -> OAC/private access -> S3 bucket
+- Monitoring: CloudFront metrics visible in the monitoring dashboard
+- Deployment style: local build uploaded to S3
+
+## Important Architecture Note
+
+Do **not** show the S3 website endpoint as the main delivery path in the final diagram.
+
+Your screenshots show that the S3 website endpoint is returning `403 AccessDenied`, which is consistent with a private-origin design. For this project, the correct architecture story is:
+
+- users access the site through CloudFront
+- CloudFront fetches content from the S3 bucket
+- S3 stays protected as the origin layer
+
+## Recommended Report Diagram
+
+Use the preview below for GitHub, reports, or quick sharing:
 
 ```mermaid
 flowchart LR
     user["End User<br/>Browser or Mobile Client"]
-    route53["Amazon Route 53<br/>Custom domain DNS<br/>Alias to CloudFront"]
-    cloudfront["Amazon CloudFront<br/>Global CDN<br/>HTTPS termination<br/>Edge caching"]
-    acm["AWS Certificate Manager (ACM)<br/>TLS certificate attached to CloudFront"]
-    oac["Origin Access Control (OAC)<br/>Signed origin requests<br/>Only CloudFront can fetch from S3"]
-    s3["Private Amazon S3 Bucket<br/>Static site build artifacts<br/>Block Public Access: ON"]
-    bucketPolicy["S3 Bucket Policy<br/>Allows only CloudFront via OAC"]
-    cloudwatch["Amazon CloudWatch<br/>Metrics, alarms, dashboards<br/>Monitor CloudFront performance"]
-    deploy["Developer or CI/CD Pipeline<br/>Manual upload or automated deployment"]
-    build["Frontend build output<br/>npm run build<br/>dist/"]
-    iam["IAM User or Role<br/>Least-privilege deployment permissions"]
-    invalidation["CloudFront invalidation<br/>Refresh changed files globally"]
+    cloudfront["Amazon CloudFront<br/>Distribution: E3PKQC905HWA6G<br/>Domain: dsyk180m4cel.cloudfront.net<br/>Global CDN and HTTPS delivery"]
+    oac["Origin Access Control (OAC)<br/>Private access from CloudFront to S3"]
+    s3["Amazon S3 Bucket<br/>satyapal-portfolio-internship<br/>Region: ap-south-1<br/>Stores built static assets"]
+    origin["S3 Origin Endpoint<br/>satyapal-portfolio-internship.s3.ap-south-1.amazonaws.com"]
+    cloudwatch["CloudFront Monitoring<br/>Requests, data transfer, error rate"]
+    build["Local React + Vite project<br/>npm run build"]
+    upload["Deploy build output to S3<br/>index.html, favicon.svg, and assets/ files"]
+    route53["Route 53 (Optional)<br/>Custom domain alias to CloudFront"]
+    acm["ACM (Optional for custom domain)<br/>TLS certificate for branded domain"]
+    waf["AWS WAF (Recommended)<br/>Edge protection for common web attacks"]
+    invalidation["CloudFront Invalidation (Recommended)<br/>Refresh cached files after updates"]
+    website["S3 Website Endpoint<br/>Not primary delivery path<br/>Currently returning 403 AccessDenied"]
 
-    user -->|"DNS lookup"| route53
-    route53 -->|"Alias record"| cloudfront
     user -->|"HTTPS request"| cloudfront
-    acm -.->|"TLS certificate"| cloudfront
-    cloudfront -->|"Cache miss only"| oac
-    oac -->|"Signed origin request"| s3
-    bucketPolicy -.->|"Allow CloudFront only"| s3
-    cloudwatch -.->|"Metrics and alarms"| cloudfront
-    deploy -->|"Build and prepare release"| build
-    build -->|"Use approved credentials"| iam
-    iam -->|"Upload dist/ assets"| s3
-    iam -->|"Create cache invalidation"| invalidation
-    invalidation -->|"Refresh edge cache"| cloudfront
+    cloudfront -->|"Cache miss"| oac
+    oac -->|"Private origin access"| s3
+    origin -.->|"Origin selected in CloudFront"| s3
+    cloudwatch -.->|"Metrics and observability"| cloudfront
+    build -->|"Create dist/ output"| upload
+    upload -->|"Upload build files"| s3
+    invalidation -.->|"Refresh edge cache after deploy"| cloudfront
+    route53 -.->|"Optional custom DNS"| cloudfront
+    acm -.->|"Optional custom-domain TLS"| cloudfront
+    waf -.->|"Recommended edge protection"| cloudfront
+    website -.->|"Avoid using as primary path in this design"| s3
 ```
 
-## What makes this version stronger
+## What Makes This Version Stronger
 
-- It shows the actual user access path through HTTPS and DNS.
-- It keeps the S3 bucket private instead of showing direct public access.
-- It includes OAC, which is the recommended modern protection model for S3 origins behind CloudFront.
-- It shows ACM for HTTPS and Route 53 for custom domain routing.
-- It adds CloudWatch monitoring for operational visibility.
-- It includes a deployment path with IAM and cache invalidation, which makes the diagram closer to real industry practice.
+- It matches your real AWS resources instead of using placeholder names.
+- It keeps the main delivery path accurate: `User -> CloudFront -> OAC -> S3`.
+- It avoids the common mistake of presenting the S3 website endpoint as the production path when the bucket is being protected.
+- It shows monitoring, which makes the diagram stronger for internship evaluation.
+- It separates implemented components from optional production-grade additions like Route 53, ACM, WAF, and invalidations.
+
+## Best Final Version For Submission
+
+For your internship report or presentation, I recommend this wording:
+
+- **Implemented architecture:** Amazon CloudFront delivers the website over HTTPS and retrieves static content from the `satyapal-portfolio-internship` S3 bucket through private origin access controls.
+- **Monitoring:** CloudFront metrics are used to observe requests, data transfer, and error rates.
+- **Recommended extensions:** Route 53, ACM custom-domain setup, AWS WAF, and CloudFront invalidations for cleaner production operations.
