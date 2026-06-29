@@ -126,6 +126,13 @@ Typical deployment flow:
 5. Attach an ACM certificate for HTTPS
 6. Optionally connect a custom domain with Route 53
 
+## Architecture Diagram
+
+The project now includes an internship-ready architecture diagram in both editable and GitHub-friendly formats:
+
+- Editable `draw.io` source: `docs/aws-static-site-architecture.drawio`
+- Markdown preview with Mermaid: `docs/aws-static-site-architecture.md`
+
 ## Why This Project Is Useful
 
 This project is helpful for:
