@@ -169,6 +169,15 @@ The project now includes an internship-ready architecture diagram in both editab
 - Editable `draw.io` source: `docs/aws-static-site-architecture.drawio`
 - Markdown preview with Mermaid: `docs/aws-static-site-architecture.md`
 
+## Internship Deliverables
+
+- Deliverables folder: `internship-deliverables/`
+- Deliverables summary: `internship-deliverables/deliverables.md`
+- Deployment documentation: `internship-deliverables/deployment-documentation.md`
+- AWS screenshots: `internship-deliverables/screenshots.md`
+- Architecture diagram: `internship-deliverables/aws-static-site-architecture.drawio`
+- GitHub repository: [satyapal-19/aws-static-website-deployment-showcase](https://github.com/satyapal-19/aws-static-website-deployment-showcase)
+
 ## Repository
 
 - GitHub repository: [satyapal-19/aws-static-website-deployment-showcase](https://github.com/satyapal-19/aws-static-website-deployment-showcase)
