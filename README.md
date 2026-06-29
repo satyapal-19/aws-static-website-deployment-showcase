@@ -4,6 +4,10 @@ This project is a React + Vite frontend that explains and demonstrates how to de
 
 It is designed as both a polished portfolio project and a cloud architecture showcase. The site combines a modern frontend experience with a practical AWS deployment story that is easy to present during interviews, project reviews, and technical discussions.
 
+## Project Preview
+
+![Homepage preview](docs/images/homepage-preview.png)
+
 ## Overview
 
 The website presents a secure static hosting architecture where:
@@ -15,6 +19,29 @@ The website presents a secure static hosting architecture where:
 - OAC protects the S3 origin from direct public access
 - ACM enables HTTPS delivery
 - Route 53 can be used for custom domain routing
+
+## Current AWS Resources
+
+These values are based on the AWS console setup used for this project:
+
+- S3 bucket: `satyapal-portfolio-internship`
+- S3 region: `ap-south-1`
+- CloudFront distribution ID: `E3PKQC905HWA6G`
+- CloudFront domain from console: `dsyk180m4cel.cloudfront.net`
+- Origin model: Amazon S3 origin behind CloudFront
+- Monitoring: CloudFront request, transfer, and error-rate metrics
+
+## Deployment Status
+
+The project has been uploaded to S3 and a CloudFront distribution has been created. The verified architecture path for this project is:
+
+`User -> CloudFront -> OAC/private origin access -> S3`
+
+Important notes from the current setup:
+
+- The S3 website endpoint is not the intended public entry point for this architecture.
+- The S3 website endpoint currently returns `403 AccessDenied`, which is expected when the bucket is kept protected for a CloudFront-led design.
+- The CloudFront domain shown in the AWS console should be used as the public delivery path after propagation and final validation.
 
 ## Key Features
 
@@ -117,14 +144,23 @@ web/
 
 This project is intended for static deployment on AWS.
 
-Typical deployment flow:
+Recommended deployment flow for this repository:
 
 1. Run `npm run build`
 2. Upload the generated `dist/` files to an S3 bucket
-3. Configure CloudFront to use the S3 bucket as the origin
-4. Use OAC to keep the bucket private
-5. Attach an ACM certificate for HTTPS
-6. Optionally connect a custom domain with Route 53
+3. Configure CloudFront to use the S3 bucket regional origin endpoint
+4. Enable private S3 access from CloudFront through OAC
+5. Set the default root object to `index.html`
+6. Add SPA-friendly error handling if client-side routes are used
+7. Create a CloudFront invalidation after updates
+8. Attach an ACM certificate if a custom domain is used
+9. Optionally connect a custom domain with Route 53
+
+## Deployment Troubleshooting
+
+- `403 Forbidden` from the S3 website endpoint usually means the bucket is private, which is normal in an OAC-based setup.
+- If a CloudFront domain does not open immediately, allow time for propagation and then re-check the distribution status and copied domain value.
+- For React-style deep links, configure CloudFront error handling so unknown paths fall back to `index.html`.
 
 ## Architecture Diagram
 
@@ -132,6 +168,10 @@ The project now includes an internship-ready architecture diagram in both editab
 
 - Editable `draw.io` source: `docs/aws-static-site-architecture.drawio`
 - Markdown preview with Mermaid: `docs/aws-static-site-architecture.md`
+
+## Repository
+
+- GitHub repository: [satyapal-19/aws-static-website-deployment-showcase](https://github.com/satyapal-19/aws-static-website-deployment-showcase)
 
 ## Why This Project Is Useful
 
