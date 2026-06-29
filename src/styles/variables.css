@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --font-body: "Manrope", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --bg: #09111a;
+  --bg-elevated: rgba(18, 29, 42, 0.76);
+  --bg-strong: #0f1a26;
+  --surface: rgba(19, 32, 47, 0.68);
+  --surface-strong: rgba(19, 32, 47, 0.92);
+  --surface-soft: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.09);
+  --text: #ecf4fb;
+  --text-muted: #a8bbcb;
+  --text-soft: #7f93a8;
+  --primary: #ff9900;
+  --primary-soft: rgba(255, 153, 0, 0.18);
+  --secondary: #131a22;
+  --accent: #6fdbff;
+  --accent-soft: rgba(111, 219, 255, 0.2);
+  --success: #45d483;
+  --danger: #ff7d7d;
+  --shadow-lg: 0 30px 80px rgba(4, 10, 18, 0.45);
+  --shadow-md: 0 18px 40px rgba(5, 10, 20, 0.28);
+  --shadow-sm: 0 10px 22px rgba(3, 8, 16, 0.18);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
+  --max-width: 1200px;
+  --section-space: clamp(4.5rem, 7vw, 7rem);
+  --nav-height: 84px;
+  --transition: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gradient-hero: radial-gradient(circle at 20% 20%, rgba(255, 153, 0, 0.28), transparent 30%),
+    radial-gradient(circle at 85% 25%, rgba(111, 219, 255, 0.18), transparent 28%),
+    linear-gradient(135deg, #0b131d 8%, #122436 42%, #09111a 100%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f7fb;
+  --bg-elevated: rgba(255, 255, 255, 0.8);
+  --bg-strong: #ffffff;
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --surface-soft: rgba(19, 26, 34, 0.04);
+  --border: rgba(19, 26, 34, 0.08);
+  --text: #13202d;
+  --text-muted: #496173;
+  --text-soft: #678092;
+  --primary-soft: rgba(255, 153, 0, 0.16);
+  --accent-soft: rgba(111, 219, 255, 0.22);
+  --shadow-lg: 0 26px 70px rgba(36, 58, 82, 0.14);
+  --shadow-md: 0 16px 32px rgba(47, 68, 92, 0.12);
+  --shadow-sm: 0 10px 20px rgba(54, 74, 98, 0.08);
+  --gradient-hero: radial-gradient(circle at 18% 20%, rgba(255, 153, 0, 0.24), transparent 28%),
+    radial-gradient(circle at 85% 24%, rgba(111, 219, 255, 0.24), transparent 25%),
+    linear-gradient(135deg, #fff8ee 0%, #ecf5fd 48%, #f5f8fb 100%);
+}

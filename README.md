@@ -1,0 +1,148 @@
+# AWS Static Website Deployment Showcase
+
+This project is a React + Vite frontend that explains and demonstrates how to deploy a static website on AWS using Amazon S3, CloudFront, Origin Access Control (OAC), Route 53, IAM, CloudWatch, and AWS Certificate Manager.
+
+It is designed as both a polished portfolio project and a cloud architecture showcase. The site combines a modern frontend experience with a practical AWS deployment story that is easy to present during interviews, project reviews, and technical discussions.
+
+## Overview
+
+The website presents a secure static hosting architecture where:
+
+- React is used to build the frontend
+- Vite is used for fast local development and production builds
+- Amazon S3 stores the static build files
+- CloudFront distributes the content globally
+- OAC protects the S3 origin from direct public access
+- ACM enables HTTPS delivery
+- Route 53 can be used for custom domain routing
+
+## Key Features
+
+- Responsive single-page React application
+- Smooth scrolling navigation between sections
+- Animated hero and storytelling sections
+- AWS services explanation cards
+- Architecture flow and deployment timeline
+- Security, performance, and testing sections
+- FAQ and contact form UI
+- Developer profile section
+- Custom 404 page
+- Light and dark theme support
+
+## AWS Services Covered
+
+- Amazon S3
+- Amazon CloudFront
+- Origin Access Control (OAC)
+- IAM
+- CloudWatch
+- Route 53
+- AWS Certificate Manager (ACM)
+
+## Tech Stack
+
+- React 18
+- React Router DOM
+- Vite
+- JavaScript (ES modules)
+- CSS
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+```text
+web/
+|-- public/
+|   |-- favicon.svg
+|-- src/
+|   |-- assets/
+|   |   |-- images/
+|   |-- components/
+|   |   |-- layout/
+|   |   |-- sections/
+|   |   |-- shared/
+|   |-- hooks/
+|   |-- pages/
+|   |-- styles/
+|   |-- utils/
+|   |-- App.jsx
+|   |-- main.jsx
+|-- index.html
+|-- package.json
+|-- vite.config.js
+```
+
+## Main Sections in the Website
+
+- Hero section
+- Project overview
+- AWS services
+- Architecture flow
+- Feature highlights
+- Deployment timeline
+- Security practices
+- Performance metrics
+- Testing summary
+- Future enhancements
+- Developer profile
+- FAQ
+- Contact form
+
+## Deployment Notes
+
+This project is intended for static deployment on AWS.
+
+Typical deployment flow:
+
+1. Run `npm run build`
+2. Upload the generated `dist/` files to an S3 bucket
+3. Configure CloudFront to use the S3 bucket as the origin
+4. Use OAC to keep the bucket private
+5. Attach an ACM certificate for HTTPS
+6. Optionally connect a custom domain with Route 53
+
+## Why This Project Is Useful
+
+This project is helpful for:
+
+- cloud deployment demonstrations
+- student portfolios
+- internship presentations
+- frontend + AWS learning
+- explaining static hosting architecture in interviews
+
+## Author
+
+**Satyapal Gaikwad**
+
+- B.Tech in Computer Science and Engineering, Walchand College of Engineering, Sangli
+- Frontend, systems, cloud, and cybersecurity-focused developer
+
+## License
+
+This project is for educational and portfolio use.

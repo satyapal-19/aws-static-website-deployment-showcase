@@ -1,0 +1,30 @@
+<svg width="720" height="520" viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="520" rx="36" fill="url(#panel)"/>
+  <circle cx="118" cy="121" r="62" fill="url(#glowA)" opacity="0.7"/>
+  <circle cx="564" cy="152" r="82" fill="url(#glowB)" opacity="0.65"/>
+  <circle cx="388" cy="396" r="94" fill="url(#glowC)" opacity="0.55"/>
+  <path d="M175 270C175 231.892 205.892 201 244 201C268.839 201 290.862 214.27 302.896 234.195C308.801 231.483 315.378 230 322.304 230C347.468 230 367.87 250.402 367.87 275.565C367.87 300.728 347.468 321.13 322.304 321.13H230.13C199.353 321.13 175 296.777 175 266V270Z" fill="white" fill-opacity="0.82"/>
+  <path d="M338 229C338 195.863 364.863 169 398 169C420.646 169 440.232 181.223 450.604 199.304C455.132 197.793 460.01 197 465.074 197C489.884 197 510 217.116 510 241.926C510 266.736 489.884 286.852 465.074 286.852H391.074C361.762 286.852 338 263.09 338 233.778V229Z" fill="#EAF7FF" fill-opacity="0.9"/>
+  <path d="M430 320C430 295.147 450.147 275 475 275C491.683 275 506.364 284.102 514.153 297.639C517.653 296.552 521.378 296 525.231 296C543.329 296 558 310.671 558 328.769C558 346.867 543.329 361.538 525.231 361.538H468.538C447.81 361.538 431 344.728 431 324V320H430Z" fill="white" fill-opacity="0.72"/>
+  <path d="M118 332L214 278L310 332L214 386L118 332Z" fill="#6FDBFF" fill-opacity="0.28" stroke="#6FDBFF" stroke-width="2"/>
+  <path d="M214 278V386" stroke="#6FDBFF" stroke-width="2" stroke-dasharray="9 9"/>
+  <path d="M118 332H310" stroke="#6FDBFF" stroke-width="2" stroke-dasharray="9 9"/>
+  <defs>
+    <linearGradient id="panel" x1="24" y1="28" x2="682" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16212F" stop-opacity="0.94"/>
+      <stop offset="1" stop-color="#0F1824" stop-opacity="0.82"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(118 121) rotate(90) scale(62)">
+      <stop stop-color="#FF9900"/>
+      <stop offset="1" stop-color="#FF9900" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(564 152) rotate(90) scale(82)">
+      <stop stop-color="#6FDBFF"/>
+      <stop offset="1" stop-color="#6FDBFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(388 396) rotate(90) scale(94)">
+      <stop stop-color="#FFB347"/>
+      <stop offset="1" stop-color="#FFB347" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
